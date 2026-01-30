@@ -1,0 +1,154 @@
+﻿Chapter 7
+
+Quantum Walk Simulation on the
+QVM Architecture
+
+Operator-Based Emulation of Quantum Walk Dynamics on Classical
+Distributed Systems
+
+Honza Rožek
+
+Abstract
+This document specifies a deterministic, operator-based method for simulating quantum walk
+dynamics on the Quantum Virtual Machine (QVM) architecture using classical distributed
+execution. The approach does not emulate quantum hardware nor claim physical equivalence to
+quantum systems. Instead, it captures the algorithmic structure of quantum walks—state super-
+position, interference between paths, and controlled observation—within the formal execution
+semantics of QVM.
+Quantum walk evolution is represented as a distributed state over graph vertices, where each state
+component is managed by the QVM runtime and evolves through explicit operator rounds. Coin
+operations are modeled as local modulation, shifts as neighborhood interference, normalization
+as stability enforcement, and measurement as a programmable collapse. All transformations are
+deterministic given fixed parameters and seeds, enabling reproducibility, auditability, and replay.
+The framework is designed for distributed environments, allowing graph partitions to be executed
+across multiple nodes with bounded staleness and controlled synchronization. Interference opera-
+tors exchange boundary state according to explicit topologies, while damping and normalization
+ensure stability under asynchronous execution and partial failure.
+Within the QFC stack, this chapter defines a quantum-inspired algorithmic layer atop QVM-class
+systems, complementing interference-based optimization and governed execution. It provides a
+practical bridge between quantum-walk-inspired algorithms and classical, deterministic infrastruc-
+tures, suitable for search, graph analytics, diffusion-based inference, and controlled distributed
+decision processes.
+
+1 Quantum Walk Simulation on the QVM Architecture
+
+1.1 Motivation
+
+Quantum walks are a fundamental computational primitive in quantum algorithms, with applica-
+tions in search, sampling, and graph traversal. Their defining features include state superposition,
+interference between paths, and measurement-induced collapse.
+Direct execution of quantum walks requires quantum hardware. However, many algorithmic
+advantages of quantum walks arise from their structural dynamics rather than from physical
+quantum effects. This motivates a classical, deterministic simulation framework capable of
+reproducing these dynamics at the level of state evolution and information propagation.
+The QVM architecture provides such a framework by supporting operator-based state evolution
+with explicit interference and collapse semantics.
+
+184
+
+
+
+1.2 Scope and Non-Claims
+This document:
+
+• describes a simulation of quantum walk dynamics on classical hardware;
+• defines a mapping between quantum walk components and QVM operators;
+• specifies execution semantics suitable for distributed systems.
+
+It explicitly does not claim:
+• physical equivalence to quantum systems;
+• exponential quantum speedup guarantees;
+• simulation of entanglement at the physical level.
+
+2 Quantum Walk Model
+A discrete-time quantum walk is defined on a∑graph G = (V,E) with state
+
+|Ψt⟩ = α(t)
+v |v⟩, (7.1)
+
+v∈V
+
+where amplitudes evolve through alternating coin and shift operations, followed by optional
+measurement.
+The essential structural elements are:
+
+• distributed state over graph nodes;
+• linear mixing of neighboring states;
+• phase-sensitive interference;
+• optional collapse or observation.
+
+3 QVM State Representation
+In QVM, the walk state is represented as a distributed collection of state components
+
+Ψt = {ψ(t)
+v : v ∈ V }, (7.2)
+
+where each component ψv corresponds to a graph vertex and contains:
+• a bounded amplitude-like value;
+• optional phase or orientation metadata;
+• execution and provenance metadata.
+
+State components are typed, non-addressable, and managed exclusively by the QVM runtime.
+
+4 Operator Mapping
+Quantum walk dynamics are mapped to QVM operators as follows:
+
+185
+
+
+
+• Coin operation → local modulation operator;
+• Shift operation → interference (mixing) operator over graph neighborhoods;
+• Interference → linear or nonlinear aggregation of neighboring states;
+• Measurement → programmable collapse operator.
+
+This mapping preserves the structural flow of information without requiring complex-valued
+quantum amplitudes or unitary constraints.
+
+5 Execution Semantics
+Each simulation step is defined as:
+
+Ψt+1 = Ct ◦Nt ◦ Ut ◦Mt(Ψt), (7.3)
+where:
+
+• M encodes coin-like modulation;
+• U propagates state across graph edges;
+• N enforces normalization and stability;
+• C performs optional observation or pruning.
+
+All operators are deterministic given fixed parameters and seeds.
+
+6 Distributed Execution
+Graph partitions may be distributed across execution nodes. Interference operators exchange
+boundary state according to explicit topology rules. Asynchronous execution is permitted under
+bounded staleness assumptions, with stability ensured via damping and normalization.
+
+7 Applications
+Simulated quantum walks on QVM are applicable to:
+
+• graph exploration and ranking;
+• search heuristics and optimization;
+• diffusion-based learning and inference;
+• distributed decision and control systems.
+
+The framework is particularly suitable where determinism, auditability, and classical deployability
+are required.
+
+8 Limitations
+The simulation does not preserve quantum unitarity or entanglement. Interference is algorithmic
+rather than physical. Performance characteristics differ from true quantum execution and depend
+on operator configuration and graph structure.
+
+186
+
+
+
+9 Conclusion
+The QVM architecture enables a principled simulation of quantum walk dynamics on classical
+distributed systems. By expressing superposition, interference, and collapse as explicit operators,
+the framework captures the algorithmic essence of quantum walks while remaining deterministic,
+verifiable, and deployable on existing infrastructure.
+This approach provides a bridge between quantum-inspired algorithms and practical classical
+execution environments.
+
+187
